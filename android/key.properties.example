@@ -1,0 +1,7 @@
+# Modèle. Copie ce fichier en `key.properties` (non versionné) et remplis-le
+# avec tes propres valeurs. Ne partage JAMAIS ton keystore ni ces mots de passe.
+storePassword=TON_MOT_DE_PASSE_KEYSTORE
+keyPassword=TON_MOT_DE_PASSE_CLE
+keyAlias=upload
+# Chemin vers ton keystore (utilise des slash « / », même sous Windows) :
+storeFile=C:/Users/dicki/niveau-bulle-upload.jks

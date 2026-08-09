@@ -33,6 +33,21 @@ flutter gen-l10n                    # traductions (lib/l10n/*.arb)
 dart run flutter_launcher_icons     # icônes (assets/icon/*.png)
 ```
 
+## 🔏 Signature (build release)
+
+La release est signée à partir de `android/key.properties` (non versionné), avec repli sur la clé de debug si le fichier est absent.
+
+1. Générer un keystore (garde précieusement le mot de passe — sa perte empêche toute future mise à jour Play Store) :
+
+   ```bash
+   keytool -genkey -v -keystore niveau-bulle-upload.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   ```
+
+2. Copier `android/key.properties.example` en `android/key.properties` et renseigner tes mots de passe et le chemin du keystore.
+3. `flutter build apk --release` (ou `appbundle`) produit alors un binaire signé.
+
+> `key.properties` et les fichiers `*.jks` / `*.keystore` sont ignorés par git — ne les partage jamais.
+
 ## 🧱 Stack
 
 Flutter · Dart · [sensors_plus](https://pub.dev/packages/sensors_plus) · [shared_preferences](https://pub.dev/packages/shared_preferences) · [package_info_plus](https://pub.dev/packages/package_info_plus) · localisation `gen-l10n`
