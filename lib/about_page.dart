@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'bubble_level_painter.dart';
 import 'l10n/app_localizations.dart';
@@ -13,6 +14,8 @@ class AboutPage extends StatefulWidget {
 
 class _AboutPageState extends State<AboutPage> {
   static const String _iconAsset = 'assets/icon/icon_main.png';
+  static const String _githubUrl = 'https://github.com/CR4SH3UR/niveau-bulle';
+  static const String _coffeeUrl = 'https://buymeacoffee.com/7Nu2BZiL4W';
   String _version = '';
 
   @override
@@ -25,6 +28,16 @@ class _AboutPageState extends State<AboutPage> {
     final info = await PackageInfo.fromPlatform();
     if (!mounted) return;
     setState(() => _version = '${info.version} (${info.buildNumber})');
+  }
+
+  Future<void> _openUrl(String url) async {
+    final Uri uri = Uri.parse(url);
+    final bool ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(SnackBar(content: Text(url)));
+    }
   }
 
   void _openLicenses(AppLocalizations l) {
@@ -145,10 +158,42 @@ class _AboutPageState extends State<AboutPage> {
             ),
             const SizedBox(height: 28),
 
+            // --- Liens ---
+            Row(
+              children: [
+                Expanded(
+                  child: _LinkButton(
+                    icon: Icons.code_rounded,
+                    label: l.sourceCode,
+                    onTap: () => _openUrl(_githubUrl),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _LinkButton(
+                    icon: Icons.coffee_rounded,
+                    label: l.buyMeCoffee,
+                    accent: const Color(0xFFFFDD00),
+                    onTap: () => _openUrl(_coffeeUrl),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 28),
+
             // --- Pied ---
             Center(
               child: Column(
                 children: [
+                  Text(
+                    l.madeBy,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
                   Text(
                     l.madeWith,
                     style: TextStyle(
@@ -176,6 +221,55 @@ class _AboutPageState extends State<AboutPage> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LinkButton extends StatelessWidget {
+  const _LinkButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.accent,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final Color? accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color a = accent ?? const Color(0xFF9AB0C4);
+    return Material(
+      color: Colors.white.withValues(alpha: 0.04),
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+          ),
+          child: Column(
+            children: [
+              Icon(icon, color: a, size: 24),
+              const SizedBox(height: 8),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

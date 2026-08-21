@@ -163,6 +163,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get madeWith => 'Réalisé avec Flutter';
 
   @override
+  String get madeBy => 'Fait par Alexandre Dickie';
+
+  @override
+  String get sourceCode => 'Code source';
+
+  @override
+  String get buyMeCoffee => 'Buy me a coffee';
+
+  @override
   String get openSourceLicenses => 'Licences open source';
 
   @override

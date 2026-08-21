@@ -398,6 +398,24 @@ abstract class AppLocalizations {
   /// **'Made with Flutter'**
   String get madeWith;
 
+  /// No description provided for @madeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by Alexandre Dickie'**
+  String get madeBy;
+
+  /// No description provided for @sourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get sourceCode;
+
+  /// No description provided for @buyMeCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy me a coffee'**
+  String get buyMeCoffee;
+
   /// No description provided for @openSourceLicenses.
   ///
   /// In en, this message translates to:
